@@ -111,9 +111,9 @@
                 <div class="inline">
                     <label for="partner_status">Relationship status</label>
                     <select id="partner_status" required>
-                        <option value="no" selected>Single</option>
-                        <option value="yes">Common-law</option>
-                        <option value="yes">Married</option>
+                        <option value="single" selected>Single</option>
+                        <option value="common-law">Common-law</option>
+                        <option value="married">Married</option>
                     </select>
                 </div>
                 <div class="if_partner hide">
@@ -137,7 +137,9 @@
             <div class="inline">
                 <label for="settings_year_input">Year</label>
                 <select id="settings_year_input" required>
-                    <option value="2025" selected>2025</option>
+                    <option value="2027">2027</option>
+                    <option value="2026" selected>2026</option>
+                    <option value="2025">2025</option>
                     <option value="2024">2024</option>
                     <option value="2023">2023</option>
                 </select>
@@ -193,7 +195,7 @@
                     <i>I've found an issue or I'd like to suggest an improvement, how can I reach out to you?</i>
                 </p>
                 <p>
-                    Please check out my main <a href="https://stefanovazzoler.com/" target="_blank">website</a> for contact information.
+                    Please check out my main <a href="https://stefanovazzoler.com/" target="_blank" rel="noopener noreferrer">website</a> for contact information.
                 </p>
             </details>
         </aside>
@@ -232,9 +234,9 @@
                                 <details>
                                     <summary>ESPP</summary>
                                     <ol>
-                                        <li>[Total salary] = [base salary] - [RRSP deduction] + [bonus]</li>
+                                        <li>[Total salary] = [base salary] + [bonus]</li>
                                         <li>[ESPP deduction] = [total salary] * [ESPP contribution %]</li>
-                                        <li>[ESPP income] = [ESPP deduction] / [ESPP FMV %]</li>
+                                        <li>[ESPP stock value] = [ESPP deduction] / [ESPP FMV %]</li>
                                     </ol>
                                 </details>
                             </td>
@@ -245,6 +247,11 @@
                             <td>Stock grant</td>
                             <td></td>
                             <td class="stock_grant"></td>
+                        </tr>
+                        <tr>
+                            <td>Additional taxable income</td>
+                            <td class="additional_income"></td>
+                            <td></td>
                         </tr>
                         <tr>
                             <th>Totals</th>
@@ -323,7 +330,7 @@
                                         Note that if the taxable salary for the year is at or above the highest federal tax bracket, you will receive a lower personal basic amount.
                                     </p>
                                     <p>
-                                        Read more on the <a href="https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/federal-government-budgets/basic-personal-amount.html" target="_blank">CRA website</a>
+                                        Read more on the <a href="https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/federal-government-budgets/basic-personal-amount.html" target="_blank" rel="noopener noreferrer">CRA website</a>
                                     </p>
                                 </details>
                             </th>
@@ -483,7 +490,7 @@
                             Since the RRSP is tax-deferred to your retirement you can pay lower taxes now and defer taxes on this amount to your retirement when you will likely have a lower income and therefore will be taxed at a lower bracket.
                         </p>
                         <p>
-                            Remember to make sure you're below your contribution limit for the RRSP - find out the limit in the <a href="https://www.canada.ca/en/revenue-agency/services/e-services/cra-login-services.html" target="_blank">CRA Website</a>.
+                            Remember to make sure you're below your contribution limit for the RRSP - find out the limit in the <a href="https://www.canada.ca/en/revenue-agency/services/e-services/cra-login-services.html" target="_blank" rel="noopener noreferrer">CRA Website</a>.
                         </p>
                     </details>
                     <details class="section optimization if_provincial_rrsp_worth_it" id="optimization_rrsp_provincial">
@@ -500,13 +507,13 @@
                             Since the RRSP is tax-deferred to your retirement you can pay lower taxes now and defer taxes on this amount to your retirement when you will likely have a lower income and therefore will be taxed at a lower bracket.
                         </p>
                         <p>
-                            Remember to make sure you're below your contribution limit for the RRSP - find out the limit in the <a href="https://www.canada.ca/en/revenue-agency/services/e-services/cra-login-services.html" target="_blank">CRA Website</a>.
+                            Remember to make sure you're below your contribution limit for the RRSP - find out the limit in the <a href="https://www.canada.ca/en/revenue-agency/services/e-services/cra-login-services.html" target="_blank" rel="noopener noreferrer">CRA Website</a>.
                         </p>
                     </details>
                     <details class="section optimization if_might_save" id="optimization_tfsa">
                         <summary>Consider contributing to a TFSA</summary>
                         <p>
-                            Consider opening or maxing out a <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4466/tax-free-savings-account-tfsa-guide-individuals.html" target="_blank">Tax-Free Savings Account</a> if you've not done so already.
+                            Consider opening or maxing out a <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4466/tax-free-savings-account-tfsa-guide-individuals.html" target="_blank" rel="noopener noreferrer">Tax-Free Savings Account</a> if you've not done so already.
                         </p>
                         <p>
                             Putting your savings into a TFSA is potentially a great way to save more as all earnings in a TFSA are tax-free.
@@ -518,7 +525,7 @@
                     <details class="section optimization if_might_buy_house" id="optimization_fhsa">
                         <summary>Consider contributing to a FHSA</summary>
                         <p>
-                            If you are planning to buy a house in the future, consider opening or maxing out a <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html" target="_blank">First Home Savings Account</a> if you've not done so already.
+                            If you are planning to buy a house in the future, consider opening or maxing out a <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html" target="_blank" rel="noopener noreferrer">First Home Savings Account</a> if you've not done so already.
                         </p>
                         <p>
                             Make sure to read more on the requirements and benefits of a FHSA in the CRA website.   

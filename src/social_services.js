@@ -3,10 +3,43 @@
 // https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html
 
 const cpp_rates = {
-    "2025": [
-        
+    "2027": [
         {
-            'name': "CPP Basic Exception",
+            'name': "CPP Basic Exemption",
+            'rate': 0,
+            'ceiling': 3500,
+        },
+        {
+            'name': "CPP",
+            'rate': 5.75,
+            'ceiling': 76700,
+        },
+        {
+            'name': "CPP2",
+            'rate': 4,
+            'ceiling': 87400,
+        },
+    ],
+    "2026": [
+        {
+            'name': "CPP Basic Exemption",
+            'rate': 0,
+            'ceiling': 3500,
+        },
+        {
+            'name': "CPP",
+            'rate': 5.95,
+            'ceiling': 74600,
+        },
+        {
+            'name': "CPP2",
+            'rate': 4,
+            'ceiling': 85000,
+        },
+    ],
+    "2025": [
+        {
+            'name': "CPP Basic Exemption",
             'rate': 0,
             'ceiling': 3500,
         },
@@ -23,7 +56,7 @@ const cpp_rates = {
     ],
     "2024": [
         {
-            'name': "CPP Basic Exception",
+            'name': "CPP Basic Exemption",
             'rate': 0,
             'ceiling': 3500,
         },
@@ -40,7 +73,7 @@ const cpp_rates = {
     ],
     "2023": [
         {
-            'name': "CPP Basic Exception",
+            'name': "CPP Basic Exemption",
             'rate': 0,
             'ceiling': 3500,
         },
@@ -55,6 +88,14 @@ const cpp_rates = {
 // https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html
 
 const ei_rates = {
+    "2027":  {
+        'employee_rate': 1.64,
+        'max_employee_contribution': 1161.12,
+    },
+    "2026":  {
+        'employee_rate': 1.63,
+        'max_employee_contribution': 1123.07,
+    },
     "2025":  {
         'employee_rate': 1.64,
         'max_employee_contribution': 1077.48,
@@ -73,19 +114,14 @@ const ei_rates = {
  * Contributions (CPP + EI) calculator
  */
 class Contributions {
-    contributions_table = document.querySelector("#contributions_table")
-    contributions_table_header = document.querySelector("#contributions_header")
-    contributions_table_footer = document.querySelector("#contributions_footer")
-    table_row_template = document.getElementById("contributions_table_row").content
-
     /**
-     * Calculates the contributions for the given year on a taxable_income
+     * Calculates the contributions for the given year on gross employment earnings
      * and constructs a Contributions object
      * 
-     * @param {Number} taxable_income the total taxable income to consider
-     * @param {String} year the tax year (ex: "2024")
+     * @param {Number} gross_employment_income the gross employment earnings to consider (pre-RRSP)
+     * @param {String} year the tax year (ex: "2026")
      */
-    constructor(taxable_income, year) {
+    constructor(gross_employment_income, year) {
         // Fetch the bucket
         const cpp_rate = cpp_rates[year]
         if (!cpp_rate) {
@@ -97,10 +133,13 @@ class Contributions {
         }
         const [ei_rate, ei_max_contribution] = [ei_rate_requested["employee_rate"], ei_rate_requested["max_employee_contribution"]]
 
+        const initial_income = Number.isFinite(gross_employment_income) ? Math.max(0, gross_employment_income) : 0
+        let remaining_income = initial_income
+
         // Calculate EI contributions
-        this.ei_total = Math.min((taxable_income * ei_rate / 100), ei_max_contribution) // Total EI contributions
-        this.ei_income = Math.min(taxable_income, (ei_max_contribution * 100 / ei_rate))
-        this.maxed_ei = (ei_max_contribution * 100 / ei_rate) <= taxable_income
+        this.ei_total = Math.min((initial_income * ei_rate / 100), ei_max_contribution) // Total EI contributions
+        this.ei_income = Math.min(initial_income, (ei_max_contribution * 100 / ei_rate))
+        this.maxed_ei = (ei_max_contribution * 100 / ei_rate) <= initial_income
 
         // Calculate CPP contributions
         this.cpp_total = 0 // Total CPP contributions
@@ -115,7 +154,7 @@ class Contributions {
             const cpp_ceiling = cpp_rate[i]["ceiling"]
             const cpp_rate_percentage = cpp_rate[i]["rate"]
             const bracket_size = cpp_ceiling - last_cpp_ceiling
-            const contributed_income = Math.min(bracket_size, taxable_income)
+            const contributed_income = Math.min(bracket_size, remaining_income)
             const contribution = contributed_income * cpp_rate_percentage / 100
             // Store results
             this.cpp_total += contribution
@@ -124,13 +163,14 @@ class Contributions {
             this.percentage.push(`${cpp_rate_percentage}%`)
             this.contributions.push(format_money(contribution))
             // Update for next iteration
-            taxable_income -= contributed_income
-            if (taxable_income <= 0) break
+            remaining_income -= contributed_income
+            if (remaining_income <= 0) break
             last_cpp_ceiling = cpp_ceiling
         }
         
-        // Check if we're over the max CPP contribution
-        this.maxed_cpp = taxable_income > 0
+        // Check if we're at or over the max CPP contribution
+        const max_cpp_ceiling = cpp_rate[cpp_rate.length - 1]["ceiling"]
+        this.maxed_cpp = initial_income >= max_cpp_ceiling
 
         // Add EI
         this.item.push("EI (Employment Insurance)")
@@ -174,10 +214,10 @@ class Contributions {
      * @returns an array of html element
      */
     get_table_rows() {
+        const table_row_template = document.getElementById("contributions_table_row").content
         const table_rows = []
         for (let i = 0; i < this.item.length; i++) {
-            const row_element = this.table_row_template.cloneNode(true).querySelector("tr");
-            row_element.childNodes
+            const row_element = table_row_template.cloneNode(true).querySelector("tr");
             row_element.querySelector(".item").textContent = this.item[i]
             row_element.querySelector(".amount").textContent = this.income[i]
             row_element.querySelector(".bracket").textContent = this.percentage[i]
@@ -191,11 +231,24 @@ class Contributions {
      * Updates the UI to show the contributions
      */
     update_table() {
+        const contributions_table = document.querySelector("#contributions_table")
+        const contributions_table_header = document.querySelector("#contributions_header")
+        const contributions_table_footer = document.querySelector("#contributions_footer")
         // Update table
-        this.contributions_table.replaceChildren(this.contributions_table_header, ...this.get_table_rows(), this.contributions_table_footer)
+        contributions_table.replaceChildren(contributions_table_header, ...this.get_table_rows(), contributions_table_footer)
         // Update totals
         set_elements_text(".contributions_total", this.total_fmt)
         set_elements_text(".cpp_total", this.cpp_total_fmt)
         set_elements_text(".ei_total", this.ei_total_fmt)
     }
 }
+
+if (typeof module !== 'undefined' && module.exports) {
+    Object.assign(globalThis, require('./utils.js'));
+    module.exports = {
+        cpp_rates,
+        ei_rates,
+        Contributions,
+    };
+}
+

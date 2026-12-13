@@ -4,12 +4,36 @@
 
 // Federal tax brackets
 const federal_brackets = {
+    "2027": {
+        "brackets": [
+            [60044, 14],
+            [120088, 20.5],
+            [186157, 26],
+            [265203, 29],
+            [Infinity, 33],
+        ],
+        "basic_personal_amount": 16879,
+        "alt_basic_personal_amount": 15214,
+        "alt_basic_personal_amount_ge": 265203,
+    },
+    "2026": {
+        "brackets": [
+            [58523, 14],
+            [117045, 20.5],
+            [181440, 26],
+            [258482, 29],
+            [Infinity, 33],
+        ],
+        "basic_personal_amount": 16452,
+        "alt_basic_personal_amount": 14829,
+        "alt_basic_personal_amount_ge": 258482,
+    },
     "2025": {
         "brackets": [
-            [57375, 15],
+            [57375, 14.5],
             [114750, 20.5],
             [177882, 26],
-            [253414, 29.32],
+            [253414, 29],
             [Infinity, 33],
         ],
         "basic_personal_amount": 16129,
@@ -21,7 +45,7 @@ const federal_brackets = {
             [55867, 15],
             [111733, 20.5],
             [173205, 26],
-            [246752, 29.32],
+            [246752, 29],
             [Infinity, 33],
         ],
         "basic_personal_amount": 15705,
@@ -33,7 +57,7 @@ const federal_brackets = {
             [53359, 15],
             [106717, 20.5],
             [165430, 26],
-            [235675, 29.32],
+            [235675, 29],
             [Infinity, 33],
         ],
         "basic_personal_amount": 14398,
@@ -44,19 +68,47 @@ const federal_brackets = {
 
 // Provincial basic personal amounts
 const provincial_basic_personal_amount = {
+    "2027": {
+        "NL": 15495,
+        "PE": 15000,
+        "NS": 12350,
+        "NB": 14019,
+        "ON": 13261,
+        "MB": 15780,
+        "SK": 21411,
+        "AB": 23225,
+        "BC": 13216,
+        "YT": 16879,
+        "NT": 18672,
+        "NU": 20170,
+    },
+    "2026": {
+        "NL": 13094,
+        "PE": 15000,
+        "NS": 11932,
+        "NB": 13664,
+        "ON": 12989,
+        "MB": 15780,
+        "SK": 20381,
+        "AB": 22769,
+        "BC": 13216,
+        "YT": 16452,
+        "NT": 18198,
+        "NU": 19659,
+    },
     "2025": {
         "NL": 11067,
-        "PE": 14250,
-        "NS": 8744,
-        "NB": 16129,
-        "ON": 16129,
-        "MB": 16129,
-        "SK": 16129,
+        "PE": 14650,
+        "NS": 11744,
+        "NB": 13396,
+        "ON": 12747,
+        "MB": 15780,
+        "SK": 19491,
         "AB": 22323,
         "BC": 12932,
         "YT": 16129,
         "NT": 17842,
-        "NU": 16129,
+        "NU": 19274,
     },
     "2024": {
         "NL": 10382,
@@ -90,6 +142,178 @@ const provincial_basic_personal_amount = {
 
 // Provincial tax brackets
 const provincial_brackets = {
+    "2027": {
+        "NL": [
+            [46152, 8.7],
+            [92303, 14.5],
+            [164792, 15.8],
+            [230710, 17.8],
+            [294734, 19.8],
+            [589469, 20.8],
+            [1178938, 21.3],
+            [Infinity, 21.8]
+        ],
+        "PE": [
+            [33928, 9.5],
+            [65820, 13.47],
+            [106890, 16.6],
+            [142520, 17.62],
+            [200000, 19],
+            [Infinity, 20]
+        ],
+        "NS": [
+            [32080, 8.79],
+            [64160, 14.95],
+            [100827, 16.67],
+            [162624, 17.5],
+            [Infinity, 21]
+        ],
+        "NB": [
+            [53693, 9.4],
+            [107388, 14],
+            [198902, 16],
+            [Infinity, 19.5]
+        ],
+        "ON": [
+            [55023, 5.05],
+            [110049, 9.15],
+            [150000, 11.16],
+            [220000, 12.16],
+            [Infinity, 13.16]
+        ],
+        "MB": [
+            [47000, 10.8],
+            [100000, 12.75],
+            [Infinity, 17.4]
+        ],
+        "SK": [
+            [55950, 10.5],
+            [159856, 12.5],
+            [Infinity, 14.5]
+        ],
+        "AB": [
+            [62424, 8],
+            [157344, 10],
+            [188813, 12],
+            [251750, 13],
+            [377625, 14],
+            [Infinity, 15]
+        ],
+        "BC": [
+            [50363, 5.6],
+            [100728, 7.7],
+            [115648, 10.5],
+            [140430, 12.29],
+            [190405, 14.7],
+            [265545, 16.8],
+            [Infinity, 20.5]
+        ],
+        "YT": [
+            [60044, 6.4],
+            [120088, 9],
+            [186157, 10.9],
+            [500000, 12.8],
+            [Infinity, 15]
+        ],
+        "NT": [
+            [54381, 5.9],
+            [108765, 8.6],
+            [176827, 12.2],
+            [Infinity, 14.05]
+        ],
+        "NU": [
+            [57252, 4],
+            [114503, 7],
+            [186156, 9],
+            [Infinity, 11.5]
+        ],
+    },
+    "2026": {
+        "NL": [
+            [44678, 8.7],
+            [89354, 14.5],
+            [159528, 15.8],
+            [223340, 17.8],
+            [285319, 19.8],
+            [570638, 20.8],
+            [1141275, 21.3],
+            [Infinity, 21.8]
+        ],
+        "PE": [
+            [33928, 9.5],
+            [65820, 13.47],
+            [106890, 16.6],
+            [142520, 17.62],
+            [200000, 19],
+            [Infinity, 20]
+        ],
+        "NS": [
+            [30995, 8.79],
+            [61991, 14.95],
+            [97417, 16.67],
+            [157124, 17.5],
+            [Infinity, 21]
+        ],
+        "NB": [
+            [52333, 9.4],
+            [104666, 14],
+            [193861, 16],
+            [Infinity, 19.5]
+        ],
+        "ON": [
+            [53891, 5.05],
+            [107785, 9.15],
+            [150000, 11.16],
+            [220000, 12.16],
+            [Infinity, 13.16]
+        ],
+        "MB": [
+            [47000, 10.8],
+            [100000, 12.75],
+            [Infinity, 17.4]
+        ],
+        "SK": [
+            [54532, 10.5],
+            [155805, 12.5],
+            [Infinity, 14.5]
+        ],
+        "AB": [
+            [61200, 8],
+            [154259, 10],
+            [185111, 12],
+            [246813, 13],
+            [370220, 14],
+            [Infinity, 15]
+        ],
+        "BC": [
+            [50363, 5.6],
+            [100728, 7.7],
+            [115648, 10.5],
+            [140430, 12.29],
+            [190405, 14.7],
+            [265545, 16.8],
+            [Infinity, 20.5]
+        ],
+        "YT": [
+            [58523, 6.4],
+            [117045, 9],
+            [181440, 10.9],
+            [500000, 12.8],
+            [Infinity, 15]
+        ],
+        "NT": [
+            [53003, 5.9],
+            [106009, 8.6],
+            [172346, 12.2],
+            [Infinity, 14.05]
+        ],
+        "NU": [
+            [55801, 4],
+            [111602, 7],
+            [181439, 9],
+            [Infinity, 11.5]
+        ],
+    },
     "2025": {
         "NL": [
             [44192, 8.7],
@@ -106,7 +330,7 @@ const provincial_brackets = {
             [64656, 13.47],
             [105000, 16.6],
             [140000, 17.62],
-            [140000, 19],
+            [Infinity, 19],
         ],
         "NS": [
             [30507, 8.79],
@@ -129,8 +353,8 @@ const provincial_brackets = {
             [Infinity, 13.16]
         ],
         "MB": [
-            [47564, 10.8],
-            [101200, 12.75],
+            [47000, 10.8],
+            [100000, 12.75],
             [Infinity, 17.4]
         ],
         "SK": [
@@ -139,6 +363,7 @@ const provincial_brackets = {
             [Infinity, 14.5]
         ],
         "AB": [
+            [60000, 8],
             [151234, 10],
             [181481, 12],
             [241974, 13],
@@ -158,7 +383,6 @@ const provincial_brackets = {
             [57375, 6.4],
             [114750, 9],
             [177882, 10.9],
-            [253414, 12.93],
             [500000, 12.8],
             [Infinity, 15]
         ],
@@ -243,7 +467,6 @@ const provincial_brackets = {
             [55867, 6.4],
             [111733, 9],
             [173205, 10.9],
-            [246752, 12.93],
             [500000, 12.8],
             [Infinity, 15]
         ],
@@ -348,17 +571,12 @@ const provincial_brackets = {
  * Federal taxes calculator
  */
 class FederalTaxes {
-    federal_taxes_table = document.querySelector("#federal_taxes_table")
-    federal_taxes_table_header = document.querySelector("#federal_taxes_header")
-    federal_taxes_table_footer = document.querySelector("#federal_taxes_footer")
-    table_row_template = document.getElementById("taxes_table_row").content
-
     /**
      * Calculates the taxes for the given year on a taxable_income
      * and constructs a FederalTaxes object
      * 
      * @param {Number} taxable_income the total taxable income to consider
-     * @param {String} year the tax year (ex: "2024")
+     * @param {String} year the tax year (ex: "2026")
      */
     constructor(taxable_income, year) {
         // Fetch the bucket
@@ -376,9 +594,11 @@ class FederalTaxes {
                 federal_info["alt_basic_personal_amount"],
                 federal_info["alt_basic_personal_amount_ge"]]
 
+        taxable_income = Number.isFinite(taxable_income) ? Math.max(0, taxable_income) : 0
+
         // Calculate the tax credits
         this.basic_personal_amount = (taxable_income < alt_basic_personal_amount_ge ? basic_personal_amount : alt_basic_personal_amount)
-        this.basic_personal_amount_applied = Math.min(basic_personal_amount, taxable_income)
+        this.basic_personal_amount_applied = Math.min(this.basic_personal_amount, taxable_income)
         this.lowest_tax_bracket_percentage = brackets[0][1]
         this.basic_personal_amount_credit = this.basic_personal_amount_applied * this.lowest_tax_bracket_percentage / 100
 
@@ -426,10 +646,10 @@ class FederalTaxes {
      * @returns an array of html element
      */
     get_table_rows() {
+        const table_row_template = document.getElementById("taxes_table_row").content
         const table_rows = []
         for (let i = 0; i < this.income.length; i++) {
-            const row_element = this.table_row_template.cloneNode(true).querySelector("tr");
-            row_element.childNodes
+            const row_element = table_row_template.cloneNode(true).querySelector("tr");
             row_element.querySelector(".amount").textContent = this.income[i]
             row_element.querySelector(".bracket").textContent = this.percentage[i]
             row_element.querySelector(".tax").textContent = this.taxes[i]
@@ -442,8 +662,11 @@ class FederalTaxes {
      * Updates the UI to show the federal taxes
      */
     update_table() {
+        const federal_taxes_table = document.querySelector("#federal_taxes_table")
+        const federal_taxes_table_header = document.querySelector("#federal_taxes_header")
+        const federal_taxes_table_footer = document.querySelector("#federal_taxes_footer")
         // Update table
-        this.federal_taxes_table.replaceChildren(this.federal_taxes_table_header, ...this.get_table_rows(), this.federal_taxes_table_footer)
+        federal_taxes_table.replaceChildren(federal_taxes_table_header, ...this.get_table_rows(), federal_taxes_table_footer)
         // Update totals
         set_elements_text(".federal_taxes_total", this.total_str)
         set_elements_text(".federal_basic_personal_amount", format_money(this.basic_personal_amount))
@@ -458,18 +681,13 @@ class FederalTaxes {
  * Provincial taxes calculator
  */
 class ProvincialTaxes {
-    provincial_taxes_table = document.querySelector("#provincial_taxes_table")
-    provincial_taxes_table_header = document.querySelector("#provincial_taxes_header")
-    provincial_taxes_table_footer = document.querySelector("#provincial_taxes_footer")
-    table_row_template = document.getElementById("taxes_table_row").content
-
     /**
      * Calculates the taxes for the given year on a taxable_income
      * and constructs a ProvincialTaxes object
      * 
      * @param {Number} taxable_income the total taxable income to consider
      * @param {String} province the province postal code (ex: "BC")
-     * @param {String} year the tax year (ex: "2024")
+     * @param {String} year the tax year (ex: "2026")
      */
     constructor(taxable_income, province, year) {
         // Fetch the bucket
@@ -490,6 +708,8 @@ class ProvincialTaxes {
         if (!basic_personal_amount) {
             throw `Can't calculate provincial basic personal amount for year "${year}" and province "${province}"`
         }
+
+        taxable_income = Number.isFinite(taxable_income) ? Math.max(0, taxable_income) : 0
 
         // Calculate the tax credits
         this.basic_personal_amount = basic_personal_amount
@@ -540,11 +760,11 @@ class ProvincialTaxes {
      * 
      * @returns an array of html element
      */
-    get_table_Rows() {
+    get_table_rows() {
+        const table_row_template = document.getElementById("taxes_table_row").content
         const table_rows = []
         for (let i = 0; i < this.income.length; i++) {
-            const row_element = this.table_row_template.cloneNode(true).querySelector("tr");
-            row_element.childNodes
+            const row_element = table_row_template.cloneNode(true).querySelector("tr");
             row_element.querySelector(".amount").textContent = this.income[i]
             row_element.querySelector(".bracket").textContent = this.percentage[i]
             row_element.querySelector(".tax").textContent = this.taxes[i]
@@ -557,8 +777,11 @@ class ProvincialTaxes {
      * Updates the UI to show the provincial taxes
      */
     update_table() {
+        const provincial_taxes_table = document.querySelector("#provincial_taxes_table")
+        const provincial_taxes_table_header = document.querySelector("#provincial_taxes_header")
+        const provincial_taxes_table_footer = document.querySelector("#provincial_taxes_footer")
         // Update table
-        this.provincial_taxes_table.replaceChildren(this.provincial_taxes_table_header, ...this.get_table_Rows(), this.provincial_taxes_table_footer)
+        provincial_taxes_table.replaceChildren(provincial_taxes_table_header, ...this.get_table_rows(), provincial_taxes_table_footer)
         // Update totals
         set_elements_text(".provincial_taxes_total", this.total_str)
         set_elements_text(".provincial_basic_personal_amount", format_money(this.basic_personal_amount))
@@ -567,4 +790,15 @@ class ProvincialTaxes {
         set_elements_text(".provincial_highest_tax_bracket", this.highest_tax_bracket_percentage)
         set_elements_text(".provincial_highest_tax_bracket_income", format_money(this.highest_tax_bracket_taxed_income))
     }
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    Object.assign(globalThis, require('./utils.js'));
+    module.exports = {
+        federal_brackets,
+        provincial_basic_personal_amount,
+        provincial_brackets,
+        FederalTaxes,
+        ProvincialTaxes,
+    };
 }
